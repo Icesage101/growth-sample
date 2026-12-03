@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Palms Residence, Lekki | Boutique Hotel and Spa</title>
+<meta name="description" content="Boutique hotel, spa and kitchen in Lekki Phase 1, Lagos. Rooms, spa treatments and private dining, booked in one tap.">
+<meta property="og:title" content="The Palms Residence, Lekki">
+<meta property="og:description" content="Rooms, spa and dining in Lekki Phase 1. Book in one tap.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#221d18; --ink-soft:#5c5348; --paper:#f7f2ea; --paper-2:#efe7da;
+  --terra:#b4552d; --terra-deep:#93431f; --sand:#e3d5bf; --line:#ddd2c0;
+  --card:#fffdf9; --radius:18px;
+  --shadow-card: 0 0 0 1px oklch(0 0 0 / 0.05), 0 1px 2px oklch(0 0 0 / 0.05), 0 10px 28px -12px oklch(0 0 0 / 0.22);
+  --shadow-lift: 0 0 0 1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.06), 0 18px 38px -14px oklch(0 0 0 / 0.30);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.08}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--ink);color:#f3ead9;font-size:13px;padding:8px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header.site{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;letter-spacing:.02em}
+.logo span{color:var(--terra)}
+nav.main{display:flex;gap:26px;font-weight:600;font-size:15px}
+nav.main a{text-decoration:none;color:var(--ink-soft)}
+nav.main a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:transform 150ms ease-out, background 150ms ease-out}
+.btn:hover{background:var(--terra-deep)}
+.btn:active{transform:scale(0.96)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:active{transform:scale(0.96)}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+.hero{padding:56px 0 40px;background:linear-gradient(180deg,var(--paper) 0%,var(--paper-2) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+.hero h1{font-size:clamp(42px,6vw,68px);font-weight:600;margin:12px 0 16px}
+.hero p.lede{font-size:18px;color:var(--ink-soft);max-width:52ch}
+.hero-cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.hero-stats b{font-family:'Cormorant Garamond',serif;font-size:30px;display:block}
+.hero-stats span{font-size:13px;color:var(--ink-soft)}
+.hero-photo{border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lift)}
+.hero-photo img{height:100%;min-height:420px;object-fit:cover;width:100%}
+section{padding:64px 0}
+.sec-head{max-width:640px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(32px,4vw,44px);font-weight:600;margin:8px 0 10px}
+.sec-head p{color:var(--ink-soft)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{border:1.5px solid var(--line);background:var(--card);padding:9px 18px 9px 20px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:transform 150ms ease-out, background 150ms ease-out, color 150ms ease-out}
+.tab:active{transform:scale(0.96)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-card);transition:transform 200ms ease-out, box-shadow 200ms ease-out}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}
+.card img{height:190px;width:100%;object-fit:cover}
+.card .body{padding:20px}
+.card h3{font-size:24px;margin-bottom:6px}
+.card p{font-size:14.5px;color:var(--ink-soft)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.price{font-weight:800}
+.price small{font-weight:600;color:var(--ink-soft)}
+.book-link{font-weight:800;color:var(--terra);text-decoration:none;font-size:14.5px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.about-grid img{border-radius:22px;box-shadow:var(--shadow-lift);height:100%;object-fit:cover;min-height:340px;width:100%}
+.checks{list-style:none;margin-top:18px;display:grid;gap:10px}
+.checks li{padding-left:28px;position:relative;font-weight:600}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--terra)}
+.checks li::after{content:"";position:absolute;left:5px;top:8px;width:6px;height:3px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.reviews{background:var(--ink);color:#f3ead9}
+.reviews .sec-head p{color:#cbbfa9}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:#2c261f;border-radius:var(--radius);padding:24px;box-shadow:0 0 0 1px oklch(1 0 0 / 0.08)}
+.rev .stars{color:#e8a34c;letter-spacing:3px;font-size:15px}
+.rev p{margin:12px 0;font-size:15.5px}
+.rev b{font-size:14px;color:#cbbfa9}
+.faq details{background:var(--card);border-radius:14px;box-shadow:var(--shadow-card);margin-bottom:12px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;color:var(--terra);font-weight:800}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{padding:0 0 18px;color:var(--ink-soft);font-size:15px}
+.booking{background:linear-gradient(135deg,var(--terra) 0%,var(--terra-deep) 100%);color:#fff}
+.booking h2{font-size:clamp(32px,4vw,44px);font-weight:600}
+.book-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:start}
+form.book{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:var(--shadow-lift)}
+form.book label{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);display:block;margin:14px 0 6px}
+form.book label:first-child{margin-top:0}
+form.book input,form.book select,form.book textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--paper)}
+form.book .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.book button{width:100%;margin-top:20px;justify-content:center}
+footer.site{background:var(--ink);color:#cbbfa9;padding:44px 0 30px;font-size:14.5px}
+footer.site .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:26px}
+footer.site b{color:#f3ead9}
+.credit{border-top:1px solid #3a332a;padding-top:18px;font-size:13px;color:#9b8d76}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#1faa55;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px 14px 18px;border-radius:999px;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);transition:transform 150ms ease-out}
+.wa-float:active{transform:scale(0.96)}
+.reveal{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity 300ms ease-out,transform 300ms ease-out,filter 300ms ease-out}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion: reduce){.reveal{transition:opacity 300ms ease-out;transform:none;filter:none}}
+@media (max-width:900px){
+  .hero-grid,.about-grid,.book-grid{grid-template-columns:1fr}
+  .cards,.rev-grid,footer.site .cols{grid-template-columns:1fr}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}
+  .burger{display:block}
+  .hero-photo img{min-height:280px}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>14 Admiralty Way, Lekki Phase 1, Lagos</span><span>Reception: 0803 555 0142 · Open 24 hours</span></div></div>
+<header class="site"><div class="wrap">
+  <div class="logo">The Palms <span>Residence</span></div>
+  <nav class="main" id="mainnav">
+    <a href="#stay">Stay and Services</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#book">Book</a>
+  </nav>
+  <a class="btn" href="#book">Book now</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div class="reveal in">
+    <div class="kicker">Boutique hotel · Spa · Kitchen</div>
+    <h1>A quiet house in the middle of Lekki.</h1>
+    <p class="lede">Twelve rooms, a small spa and a kitchen that cooks like home, five minutes from the Lekki Ikoyi link bridge. Pick your room or treatment below and book in one tap. Your request lands straight on our WhatsApp, already filled in.</p>
+    <div class="hero-cta"><a class="btn" href="#book">Book a room or treatment</a><a class="btn ghost" href="#stay">See rooms and prices</a></div>
+    <div class="hero-stats">
+      <div><b>4.8</b><span>Google rating, 212 reviews</span></div>
+      <div><b>12</b><span>Rooms and suites</span></div>
+      <div><b>24h</b><span>Front desk and security</span></div>
+    </div>
+  </div>
+  <div class="hero-photo reveal in"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80" alt="The Palms Residence pool and facade"></div>
+</div></section>
+
+<section id="stay"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Stay and services</div><h2>Rooms, spa and the kitchen</h2><p>Every price is the real price. Tap Book on anything and the form below fills itself in for you.</p></div>
+  <div class="tabs reveal" role="tablist">
+    <button class="tab on" data-filter="all">Everything</button>
+    <button class="tab" data-filter="room">Rooms</button>
+    <button class="tab" data-filter="spa">Spa</button>
+    <button class="tab" data-filter="dining">Dining</button>
+  </div>
+  <div class="cards" id="cards">
+    <article class="card reveal" data-cat="room"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900&q=80" alt="Deluxe king room"><div class="body"><h3>Deluxe King Room</h3><p>King bed, rain shower, work desk, Netflix TV and breakfast for two. Sleeps 2.</p><div class="foot"><span class="price">₦85,000 <small>/ night</small></span><a class="book-link" href="#book" data-book="Deluxe King Room">Book →</a></div></div></article>
+    <article class="card reveal" data-cat="room"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=80" alt="Palms suite"><div class="body"><h3>The Palms Suite</h3><p>Separate lounge, balcony over the pool, soaking tub and late checkout at 2pm. Sleeps 3.</p><div class="foot"><span class="price">₦150,000 <small>/ night</small></span><a class="book-link" href="#book" data-book="The Palms Suite">Book →</a></div></div></article>
+    <article class="card reveal" data-cat="room"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900&q=80" alt="Twin room"><div class="body"><h3>Garden Twin Room</h3><p>Two single beds opening onto the garden. Built for friends, colleagues and siblings. Sleeps 2.</p><div class="foot"><span class="price">₦65,000 <small>/ night</small></span><a class="book-link" href="#book" data-book="Garden Twin Room">Book →</a></div></div></article>
+    <article class="card reveal" data-cat="spa"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=80" alt="Spa treatment"><div class="body"><h3>Deep Tissue Massage, 60 min</h3><p>Our most booked treatment. Firm pressure, warm oils, quiet room, no phones.</p><div class="foot"><span class="price">₦45,000</span><a class="book-link" href="#book" data-book="Deep Tissue Massage, 60 min">Book →</a></div></div></article>
+    <article class="card reveal" data-cat="spa"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&q=80" alt="Facial treatment"><div class="body"><h3>Signature Glow Facial</h3><p>Cleanse, exfoliation, mask and moisture, matched to your skin on the day. 75 minutes.</p><div class="foot"><span class="price">₦55,000</span><a class="book-link" href="#book" data-book="Signature Glow Facial">Book →</a></div></div></article>
+    <article class="card reveal" data-cat="dining"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Private dining"><div class="body"><h3>Private Dining, up to 10 guests</h3><p>Three course set menu in the garden room. Bring your own cake, we handle the rest.</p><div class="foot"><span class="price">₦60,000 <small>/ guest</small></span><a class="book-link" href="#book" data-book="Private Dining">Book →</a></div></div></article>
+  </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap about-grid">
+  <img class="reveal" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1100&q=80" alt="Inside The Palms Residence">
+  <div class="reveal">
+    <div class="kicker">About the house</div>
+    <h2 style="font-size:clamp(30px,4vw,42px);font-weight:600;margin:10px 0">Run by a family, kept like a home</h2>
+    <p style="color:var(--ink-soft)">The Palms started as a family house in 2016. We kept the house feeling and added the things travellers actually ask for: fast WiFi that reaches every room, power that never blinks, and staff who remember your name by day two.</p>
+    <ul class="checks">
+      <li>Full inverter and generator backup, 24 hours</li>
+      <li>Airport pickup on request, ₦35,000 flat</li>
+      <li>Same day laundry, back before dinner</li>
+      <li>Pool and garden open to guests until 10pm</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker" style="color:#e8a34c">Guest reviews</div><h2>What guests say after checkout</h2><p>Real words from our Google reviews, kept short.</p></div>
+  <div class="rev-grid">
+    <div class="rev reveal"><div class="stars">★★★★★</div><p>"Booked at 11pm from the airport and my room was ready when I landed. The WhatsApp booking took one minute."</p><b>Chiamaka O., Abuja</b></div>
+    <div class="rev reveal"><div class="stars">★★★★★</div><p>"The spa is the real deal. Quiet, professional, and the massage fixed a back that two flights ruined."</p><b>Daniel K., Accra</b></div>
+    <div class="rev reveal"><div class="stars">★★★★★</div><p>"We held my mother's 70th dinner in the garden room. Food, service, everything landed on time."</p><b>Mrs. Adebayo, Lekki</b></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Good to know</div><h2>Questions guests ask first</h2></div>
+  <div class="reveal">
+    <details><summary>What time is check in and check out?</summary><p>Check in from 2pm, check out by 12 noon. The Palms Suite includes late checkout at 2pm, and early check in is free whenever your room is ready.</p></details>
+    <details><summary>How do I pay?</summary><p>Bank transfer or card at the desk. We hold your booking once you confirm on WhatsApp, and you only pay a 50 percent deposit for stays longer than three nights.</p></details>
+    <details><summary>Can I book the spa without staying overnight?</summary><p>Yes. The spa takes outside guests every day from 9am to 8pm. Book a treatment above and we will confirm your slot on WhatsApp.</p></details>
+    <details><summary>Do you allow events?</summary><p>Private dining for up to 10 in the garden room, and full house bookings for up to 24 guests. Tell us the date in the booking form and we will send a quote the same day.</p></details>
+  </div>
+</div></section>
+
+<section class="booking" id="book"><div class="wrap book-grid">
+  <div class="reveal">
+    <div class="kicker" style="color:#ffd9a8">Book in one tap</div>
+    <h2>Tell us what you need. It lands on our WhatsApp, already filled in.</h2>
+    <p style="margin-top:14px;color:#ffe8d1">Fill the form and tap the button. WhatsApp opens with your booking written out, you just press send. We reply with confirmation, and a reminder before your date.</p>
+    <p style="margin-top:14px;color:#ffe8d1">Prefer to talk first? Call reception on 0803 555 0142, any time.</p>
+  </div>
+  <form class="book reveal" id="bookform">
+    <label for="f-what">What are you booking?</label>
+    <select id="f-what">
+      <option>Deluxe King Room</option><option>The Palms Suite</option><option>Garden Twin Room</option>
+      <option>Deep Tissue Massage, 60 min</option><option>Signature Glow Facial</option><option>Private Dining</option><option>Something else</option>
+    </select>
+    <div class="row">
+      <div><label for="f-date">Date</label><input type="date" id="f-date"></div>
+      <div><label for="f-guests">Guests</label><input type="number" id="f-guests" min="1" value="2"></div>
+    </div>
+    <label for="f-name">Your name</label><input type="text" id="f-name" placeholder="e.g. Adaeze Nwosu">
+    <label for="f-note">Anything we should know? (optional)</label><textarea id="f-note" rows="2" placeholder="Early arrival, quiet room, allergies..."></textarea>
+    <button class="btn" type="submit">Send booking on WhatsApp</button>
+  </form>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><b>The Palms Residence</b><br>14 Admiralty Way,<br>Lekki Phase 1, Lagos</div>
+    <div><b>Reach us</b><br>Reception: 0803 555 0142<br>stay@thepalmsresidence.ng<br>Instagram: @thepalmsresidence</div>
+    <div><b>Hours</b><br>Front desk: 24 hours<br>Spa: 9am to 8pm daily<br>Kitchen: 7am to 10pm</div>
+  </div>
+  <div class="credit">Sample website built by Villesage</div>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/2348035550142?text=Hello%20The%20Palms%20Residence,%20I%20have%20a%20question." target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+<script>
+var WA = "2348035550142";
+document.getElementById('burger').addEventListener('click', function(){ document.getElementById('mainnav').classList.toggle('open'); });
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); });
+    tab.classList.add('on');
+    var f = tab.getAttribute('data-filter');
+    document.querySelectorAll('#cards .card').forEach(function(c){
+      c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none';
+    });
+  });
+});
+document.querySelectorAll('.book-link').forEach(function(a){
+  a.addEventListener('click', function(){
+    var sel = document.getElementById('f-what'), want = a.getAttribute('data-book');
+    for (var i = 0; i < sel.options.length; i++){ if (sel.options[i].text === want){ sel.selectedIndex = i; break; } }
+  });
+});
+document.getElementById('bookform').addEventListener('submit', function(e){
+  e.preventDefault();
+  var what = document.getElementById('f-what').value,
+      date = document.getElementById('f-date').value,
+      guests = document.getElementById('f-guests').value,
+      name = document.getElementById('f-name').value,
+      note = document.getElementById('f-note').value;
+  var lines = ["Hello The Palms Residence, I would like to book:", "Booking: " + what];
+  if (date) lines.push("Date: " + date);
+  if (guests) lines.push("Guests: " + guests);
+  if (name) lines.push("Name: " + name);
+  if (note) lines.push("Note: " + note);
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+});
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en, i){ if (en.isIntersecting){ en.target.style.transitionDelay = (i % 3) * 100 + "ms"; en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
