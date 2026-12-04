@@ -126,9 +126,9 @@ footer.site b{color:#f3ead9}
 .credit{border-top:1px solid #3a332a;padding-top:18px;font-size:13px;color:#9b8d76}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#1faa55;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px 14px 18px;border-radius:999px;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);transition:transform 150ms ease-out}
 .wa-float:active{transform:scale(0.96)}
-.reveal{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity 300ms ease-out,transform 300ms ease-out,filter 300ms ease-out}
-.reveal.in{opacity:1;transform:none;filter:none}
-@media (prefers-reduced-motion: reduce){.reveal{transition:opacity 300ms ease-out;transform:none;filter:none}}
+.reveal{will-change:transform,opacity}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line > span{display:inline-block}
 @media (max-width:900px){
   .hero-grid,.about-grid,.book-grid{grid-template-columns:1fr}
   .cards,.rev-grid,footer.site .cols{grid-template-columns:1fr}
@@ -153,7 +153,7 @@ footer.site b{color:#f3ead9}
 <section class="hero"><div class="wrap hero-grid">
   <div class="reveal in">
     <div class="kicker">Boutique hotel · Spa · Kitchen</div>
-    <h1>A quiet house in the middle of Lekki.</h1>
+    <h1><span class="line"><span>A quiet house</span></span><span class="line"><span>in the middle of Lekki.</span></span></h1>
     <p class="lede">Twelve rooms, a small spa and a kitchen that cooks like home, five minutes from the Lekki Ikoyi link bridge. Pick your room or treatment below and book in one tap. Your request lands straight on our WhatsApp, already filled in.</p>
     <div class="hero-cta"><a class="btn" href="#book">Book a room or treatment</a><a class="btn ghost" href="#stay">See rooms and prices</a></div>
     <div class="hero-stats">
@@ -255,6 +255,8 @@ footer.site b{color:#f3ead9}
 
 <a class="wa-float" href="https://wa.me/2348035550142?text=Hello%20The%20Palms%20Residence,%20I%20have%20a%20question." target="_blank" rel="noopener">Chat on WhatsApp</a>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 var WA = "2348035550142";
 document.getElementById('burger').addEventListener('click', function(){ document.getElementById('mainnav').classList.toggle('open'); });
@@ -288,26 +290,49 @@ document.getElementById('bookform').addEventListener('submit', function(e){
   if (note) lines.push("Note: " + note);
   window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
 });
-var io = new IntersectionObserver(function(entries){
-  entries.forEach(function(en, i){ if (en.isIntersecting){ en.target.style.transitionDelay = (i % 3) * 100 + "ms"; en.target.classList.add('in'); io.unobserve(en.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 var mq = document.getElementById('marquee'); mq.innerHTML += mq.innerHTML;
-function countUp(el){
-  var target = parseFloat(el.getAttribute('data-count')), dec = parseInt(el.getAttribute('data-dec') || '0'), start = null;
-  function step(ts){ if (!start) start = ts; var p = Math.min((ts - start) / 1200, 1); var eased = 1 - Math.pow(1 - p, 3); el.textContent = (target * eased).toFixed(dec); if (p < 1) requestAnimationFrame(step); }
-  requestAnimationFrame(step);
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (window.gsap && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  /* Hero entrance: one choreographed beat, headline lines rise, photo settles */
+  var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from('.hero .kicker', { y: 18, opacity: 0, duration: 0.5 })
+    .from('.hero h1 .line > span', { yPercent: 110, duration: 0.85, stagger: 0.12 }, '-=0.25')
+    .from('.hero p.lede', { y: 22, opacity: 0, duration: 0.6 }, '-=0.45')
+    .from('.hero-cta', { y: 18, opacity: 0, duration: 0.5 }, '-=0.35')
+    .from('.hero-stats > div', { y: 16, opacity: 0, duration: 0.45, stagger: 0.09 }, '-=0.3')
+    .from('.hero-photo', { clipPath: 'inset(6% 6% 6% 6% round 26px)', scale: 0.97, opacity: 0, duration: 0.9 }, 0.15)
+    .from('.hero-photo img', { scale: 1.25, duration: 1.4, ease: 'power2.out' }, 0.15)
+    .from('.hero-badge', { y: 24, opacity: 0, duration: 0.5 }, '-=0.7');
+  /* Counters run when the hero stats are on screen */
+  document.querySelectorAll('.count').forEach(function(el){
+    var target = parseFloat(el.getAttribute('data-count')), dec = parseInt(el.getAttribute('data-dec') || '0'), obj = { v: 0 };
+    gsap.to(obj, { v: target, duration: 1.4, ease: 'power2.out', delay: 0.7,
+      onUpdate: function(){ el.textContent = obj.v.toFixed(dec); } });
+  });
+  /* Scroll choreography: each section enters as one group, cards stagger */
+  gsap.utils.toArray('section .sec-head').forEach(function(head){
+    gsap.from(head, { y: 34, opacity: 0, duration: 0.7, ease: 'power3.out',
+      scrollTrigger: { trigger: head, start: 'top 85%' } });
+  });
+  ScrollTrigger.batch('.card', { start: 'top 88%',
+    onEnter: function(els){ gsap.fromTo(els, { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out', overwrite: true }); } });
+  ScrollTrigger.batch('.rev', { start: 'top 88%',
+    onEnter: function(els){ gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: 'power3.out', overwrite: true }); } });
+  gsap.from('.faq details', { y: 26, opacity: 0, duration: 0.55, stagger: 0.08, ease: 'power2.out',
+    scrollTrigger: { trigger: '.faq', start: 'top 80%' } });
+  gsap.from('form.book', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
+    scrollTrigger: { trigger: '.booking', start: 'top 75%' } });
+  /* Parallax: about photo drifts against the scroll, hero photo breathes */
+  gsap.to('.about-grid img', { yPercent: -8, ease: 'none',
+    scrollTrigger: { trigger: '.about-grid', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-photo img', { yPercent: 6, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+} else {
+  document.querySelectorAll('.count').forEach(function(el){
+    el.textContent = parseFloat(el.getAttribute('data-count')).toFixed(parseInt(el.getAttribute('data-dec') || '0'));
+  });
 }
-var cio = new IntersectionObserver(function(entries){
-  entries.forEach(function(en){ if (en.isIntersecting){ countUp(en.target); cio.unobserve(en.target); } });
-}, { threshold: 0.4 });
-document.querySelectorAll('.count').forEach(function(el){ cio.observe(el); });
-var aboutImg = document.querySelector('.about-grid img');
-window.addEventListener('scroll', function(){
-  if (!aboutImg) return;
-  var r = aboutImg.getBoundingClientRect();
-  if (r.top < window.innerHeight && r.bottom > 0){ aboutImg.style.transform = 'translateY(' + ((r.top - window.innerHeight / 2) * -0.04) + 'px)'; }
-}, { passive: true });
 </script>
 </body>
 </html>
